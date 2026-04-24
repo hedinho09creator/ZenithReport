@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Zenith Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        body { background:#0a1428; color:#ddd; font-family:Arial; margin:0; padding:20px; }
+        .navbar { display:flex; justify-content:space-between; align-items:center; background:#0a1428; padding:15px; border-bottom:5px solid #c9a227; }
+        .logo img { height: 260px; }
+
+        .card { 
+            background:#1a2339; 
+            padding:30px; 
+            border-radius:12px; 
+            margin-bottom:40px; 
+            border:1px solid #c9a227; 
+            opacity:0; 
+            transform:translateY(40px); 
+            transition:all 0.8s ease; 
+        }
+        .card.visible { opacity:1; transform:translateY(0); }
+
+        .diagnostic-text { line-height:1.8; font-size:16px; color:#eee; }
+
+        .chart-row { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; margin-top: 20px; }
+        .chart-container { flex: 1; min-width: 320px; max-width: 420px; background: #0f1a2e; padding: 15px; border-radius: 8px; cursor: pointer; }
+        .text-container { flex: 1; min-width: 300px; background: #0f1a2e; padding: 25px; border-radius: 8px; border-left: 5px solid #c9a227; font-size: 16px; line-height: 1.65; min-height: 340px; }
+
+        .why-pay { background: #1a2339; padding: 30px; border-radius: 12px; margin-top: 20px; border: 2px solid #28a745; font-size: 16px; line-height: 1.7; }
+
+        .btn-download { display: block; background:#c9a227; color:#0a1428; padding:20px; text-align:center; font-size:22px; border-radius:8px; text-decoration:none; font-weight:bold; margin-top:30px; border: 2px solid #fff; transition: 0.3s; }
+        .btn-download:hover { background:#ebd17b; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Zenith Report">
+        </div>
+        <div style="color:#c9a227; font-weight:bold;">Painel de Análise - {{ empresa }} | <a href="/logout" style="color:#ff6666; text-decoration:none;">Sair</a></div>
+    </div>
+
+    <!-- Diagnóstico -->
+    <div class="card">
+        <h2 style="color: #ff4d4d;">⚠️ Raio-X Diagnóstico de Risco</h2>
+        <div class="diagnostic-text">
+            <strong>Parecer da Inteligência Artificial:</strong><br><br>
+            {{ diagnostic_text }}
+        </div>
+    </div>
+
+    <!-- Gráfico de Pizza -->
+    <div class="card">
+        <h3>1. Distribuição de Reclamações e Pontos Críticos</h3>
+        <div class="chart-row">
+            <div class="chart-container">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <div class="text-container" id="detail-box">
+                <strong>Clique em uma fatia do gráfico para ver mais detalhes</strong><br><br>
+                <span id="detail-text">Selecione uma categoria para ver a análise detalhada.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projeção 5 Anos -->
+    <div class="card">
+        <h3>2. Projeção de Degradação de Imagem (5 Anos)</h3>
+        <div class="chart-row">
+            <div class="chart-container">
+                <canvas id="barChart"></canvas>
+            </div>
+            <div class="text-container">
+                <strong>Por que a empresa pode afundar se nada for feito?</strong><br><br>
+                {{ bar_explanation }}
+            </div>
+        </div>
+
+        <div class="why-pay">
+            <strong>Por que vale a pena baixar o PDF completo?</strong><br><br>
+            {{ why_pay_text }}
+        </div>
+    </div>
+
+    <!-- Botão Download -->
+    <div class="card" style="border-color: #28a745; text-align: center;">
+        <h2 style="color:#28a745;">Solução Completa Disponível</h2>
+        <p style="font-size:18px;">Nossa IA elaborou um plano de ação completo e profissional para sua empresa.</p>
+        <a href="{{ url_for('download_pdf') }}" class="btn-download">📄 BAIXAR PLANO DE AÇÃO (PDF ABNT)</a>
+    </div>
+
+<script>
+// Scroll Reveal
+function revealOnScroll() {
+    const cards = document.querySelectorAll('.card');
+    const triggerBottom = window.innerHeight * 0.8;
+    cards.forEach(card => {
+        const cardTop = card.getBoundingClientRect().top;
+        if (cardTop < triggerBottom) card.classList.add('visible');
+    });
+}
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+
+// Gráfico de Pizza com Textos MUITO MAIS RICOS
+const pieCtx = document.getElementById('pieChart');
+const pieChart = new Chart(pieCtx, {
+    type: 'doughnut',
+    data: {
+        labels: {{ pie_labels | safe }},
+        datasets: [{
+            data: {{ pie_values | safe }},
+            backgroundColor: ['#ff4d4d', '#ff9933', '#c9a227', '#66b3ff', '#99ff99', '#ff66cc'],
+            borderColor: '#0a1428',
+            borderWidth: 4
+        }]
+    },
+    options: {
+        cutout: "65%",
+        plugins: {
+            legend: { position: 'bottom', labels: { color: '#eee', font: { size: 14 } } }
+        },
+        onClick: function(evt, elements) {
+            if (elements.length > 0) {
+                const index = elements[0].index;
+                const label = this.data.labels[index];
+                const value = this.data.datasets[0].data[index];
+
+                let detail = `<strong>${label}</strong> — ${value}%<br><br>`;
+
+                // Textos ricos e estratégicos
+                if (label.includes("Qualidade")) {
+                    detail += "A qualidade do produto/alimento é um dos fatores mais críticos para a retenção de clientes. Reclamações frequentes nessa área indicam problemas no controle de qualidade, armazenamento ou preparo. Recomenda-se implementar auditorias internas regulares, treinamento rigoroso da equipe e um sistema de feedback rápido para reduzir o risco de perda de clientes e danos à reputação.";
+                } 
+                else if (label.includes("Atendimento") || label.includes("Lento") || label.includes("Ruim")) {
+                    detail += "Atendimento lento ou ruim gera grande insatisfação e afeta diretamente a percepção da marca. Clientes esperam agilidade e cordialidade. Melhorar o tempo de resposta, treinar a equipe em técnicas de atendimento e otimizar processos operacionais é essencial para aumentar a satisfação e fidelização.";
+                } 
+                else if (label.includes("Erro") || label.includes("Pedido")) {
+                    detail += "Erros frequentes no pedido causam frustração imediata e perda de confiança. Este é um ponto crítico que pode ser reduzido com dupla conferência, treinamento operacional e ferramentas de automação. Reduzir esses erros melhora significativamente a experiência do cliente e diminui reclamações.";
+                } 
+                else if (label.includes("Preço") || label.includes("Valor") || label.includes("Custo")) {
+                    detail += "Reclamações sobre preço x valor indicam que o cliente não percebe o produto/serviço como justo pelo valor pago. Estratégias como pacotes promocionais, maior transparência de preços e melhoria na apresentação podem equilibrar essa percepção e aumentar a percepção de valor.";
+                } 
+                else if (label.includes("Higiene") || label.includes("Limpeza")) {
+                    detail += "Questões de higiene e limpeza são extremamente sensíveis e impactam diretamente a confiança do cliente. Manter padrões rigorosos de limpeza, visibilidade dessas ações e comunicação proativa pode melhorar significativamente a imagem da marca.";
+                } 
+                else if (label.includes("Opções") || label.includes("Saudáveis")) {
+                    detail += "Falta de opções saudáveis limita o público-alvo e pode afastar clientes preocupados com saúde. Incluir opções vegetarianas, low carb ou com menor teor calórico pode atrair novos segmentos e melhorar a percepção moderna da empresa.";
+                } 
+                else {
+                    detail += "Esta categoria representa um ponto de atenção relevante para a empresa. Recomenda-se investigar as causas raiz, implementar ações corretivas imediatas e monitorar a evolução das reclamações.";
+                }
+
+                document.getElementById('detail-text').innerHTML = detail;
+            }
+        }
+    }
+});
+
+// Gráfico de Barras
+new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+        labels: {{ bar_labels | safe }},
+        datasets: [{
+            label: 'Degradação Projetada (%)',
+            data: {{ bar_values | safe }},
+            backgroundColor: 'rgba(255, 77, 77, 0.85)',
+            borderColor: '#ff4d4d',
+            borderWidth: 2
+        }]
+    },
+    options: {
+        scales: { y: { min: 0, max: 100, ticks: { color: '#eee' } }, x: { ticks: { color: '#eee' } } },
+        plugins: { legend: { labels: { color: '#eee' } } }
+    }
+});
+</script>
+</body>
+</html>

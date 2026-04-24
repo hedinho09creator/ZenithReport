@@ -1,0 +1,64 @@
+:root {
+    --zenith-blue: #0A192F;
+    --zenith-gold: #C8A14E;
+    --text-light: #E0E0E0;
+    --bg-dark: #050D1A;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    background-color: var(--zenith-blue);
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--zenith-gold);
+}
+
+.logo-text { color: var(--zenith-gold); font-size: 24px; font-weight: bold; }
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.card {
+    background-color: var(--zenith-blue);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    margin-bottom: 20px;
+}
+
+.btn-gold {
+    background-color: var(--zenith-gold);
+    color: var(--bg-dark);
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.btn-gold:hover { background-color: #A6853C; }
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 20px 0;
+    border: 1px solid var(--zenith-gold);
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    border-radius: 4px;
+}

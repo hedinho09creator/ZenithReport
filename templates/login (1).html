@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Zenith Report - Acesso Corporativo</title>
+    <style>
+        body { background:#0f0f0f; color:white; font-family:Arial; display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0; }
+        .container { background:#222; padding:50px; border-radius:15px; width:460px; border:3px solid #edb92e; text-align:center; box-shadow:0 0 30px rgba(237,185,46,0.4); position:relative; }
+        .logo img { height:280px; margin-bottom:40px; }
+        input, button { width:100%; padding:14px; margin:10px 0; border-radius:8px; font-size:16px; }
+        input { background:#333; border:1px solid #edb92e; color:white; }
+        button { background:#edb92e; color:black; font-weight:bold; cursor:pointer; transition:0.3s; }
+        button:hover { background:#f5d14a; transform:scale(1.03); }
+        .tab { display:flex; margin-bottom:25px; border-bottom:1px solid #444; }
+        .tab div { flex:1; padding:14px; cursor:pointer; font-weight:bold; font-size:17px; }
+        .tab .active { border-bottom:4px solid #edb92e; color:#edb92e; }
+        .flash { padding:12px; margin:10px 0; border-radius:8px; font-weight:bold; }
+        .success { background:#28a745; color:white; }
+        .error { background:#dc3545; color:white; }
+
+        /* Link voltar no topo direito */
+        .back-link {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            color: #c9a227;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        .back-link:hover { color: #f5d14a; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Link voltar para a página inicial -->
+        <a href="/" class="back-link">← Página inicial</a>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Zenith Report">
+        </div>
+
+        <div class="tab">
+            <div class="active" onclick="mostrarAba(0)">Entrar</div>
+            <div onclick="mostrarAba(1)">Cadastrar Empresa</div>
+        </div>
+
+        <!-- FORMULÁRIO DE LOGIN -->
+        <form id="form-login" method="POST">
+            <input type="text" name="cnpj" placeholder="CNPJ" required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <button type="submit">ACESSAR DASHBOARD</button>
+        </form>
+
+        <!-- FORMULÁRIO DE CADASTRO (sem campo de logo) -->
+        <form id="form-cadastro" method="POST" style="display:none;">
+            <input type="text" name="nome" placeholder="Nome do Responsável" required>
+            <input type="text" name="empresa" placeholder="Nome da Empresa" required>
+            <input type="text" name="localidade" placeholder="Cidade / Localidade (ex: Porto Alegre - RS)" required>
+            <input type="text" name="cnpj" placeholder="CNPJ" required>
+            <input type="password" name="senha" id="senha" placeholder="Senha de Acesso" required>
+            <input type="password" name="confirm_senha" id="confirm_senha" placeholder="Confirme a Senha" required>
+            <button type="submit">CRIAR CONTA CORPORATIVA</button>
+        </form>
+    </div>
+
+    <script>
+        function mostrarAba(n) {
+            document.querySelectorAll('.tab div').forEach((el,i) => el.classList.toggle('active', i===n));
+            document.getElementById('form-login').style.display = n===0 ? 'block' : 'none';
+            document.getElementById('form-cadastro').style.display = n===1 ? 'block' : 'none';
+        }
+
+        document.getElementById('form-cadastro').addEventListener('submit', function(e) {
+            const senha = document.getElementById('senha').value;
+            const confirm = document.getElementById('confirm_senha').value;
+            if (senha !== confirm) {
+                alert("❌ As senhas não coincidem!");
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

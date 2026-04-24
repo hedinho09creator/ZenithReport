@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Zenith Report - Inteligência de Reputação</title>
+    <style>
+        body { background: #111111; color: #ddd; font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; background: #111111; padding: 25px 60px; border-bottom: 5px solid #c9a227; }
+        .logo img { height: 220px; }
+
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 40px; gap: 40px; }
+        h1 { color: #c9a227; font-size: 58px; margin: 0; line-height: 1.1; }
+        p { max-width: 720px; font-size: 22px; line-height: 1.65; margin: 0; }
+
+        .btn { background: #c9a227; color: #0a1428; padding: 22px 60px; font-size: 26px; font-weight: bold; border-radius: 12px; text-decoration: none; transition: 0.3s; margin-top: 20px; }
+        .btn:hover { background: #ebd17b; transform: scale(1.05); }
+
+        .logos-section { background: #1a1a1a; padding: 35px 0; border-top: 1px solid #333; overflow: hidden; }
+        .logos-track { display: inline-flex; animation: scroll 40s linear infinite; }
+        .logos-track img { height: 75px; margin: 0 45px; opacity: 0.9; }
+        .logos-track img:hover { opacity: 1; }
+
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Zenith Report">
+        </div>
+        <a href="/login" class="btn">ACESSAR DASHBOARD</a>
+    </div>
+
+    <div class="logos-section">
+        <div class="logos-track">
+            <img src="{{ url_for('static', filename='images/logos/netflix.png') }}" alt="Netflix">
+            <img src="{{ url_for('static', filename='images/logos/amazon.png') }}" alt="Amazon">
+            <img src="{{ url_for('static', filename='images/logos/nike.png') }}" alt="Nike">
+            <img src="{{ url_for('static', filename='images/logos/nubank.png') }}" alt="Nubank">
+            <img src="{{ url_for('static', filename='images/logos/magalu.png') }}" alt="Magazine Luiza">
+            <img src="{{ url_for('static', filename='images/logos/ifood.png') }}" alt="iFood">
+            <img src="{{ url_for('static', filename='images/logos/coca.png') }}" alt="coca">
+            <img src="{{ url_for('static', filename='images/logos/mcdonalds.png') }}" alt="mcdonalds">
+
+            <!-- Duplicação -->
+            <img src="{{ url_for('static', filename='images/logos/netflix.png') }}" alt="Netflix">
+            <img src="{{ url_for('static', filename='images/logos/amazon.png') }}" alt="Amazon">
+            <img src="{{ url_for('static', filename='images/logos/nike.png') }}" alt="Nike">
+            <img src="{{ url_for('static', filename='images/logos/nubank.png') }}" alt="Nubank">
+            <img src="{{ url_for('static', filename='images/logos/magalu.png') }}" alt="Magazine Luiza">
+            <img src="{{ url_for('static', filename='images/logos/ifood.png') }}" alt="iFood">
+            <img src="{{ url_for('static', filename='images/logos/coca.png') }}" alt="coca">
+            <img src="{{ url_for('static', filename='images/logos/mcdonalds.png') }}" alt="mcdonalds">
+        </div>
+    </div>
+
+    <div class="hero">
+        <h1>Inteligência de Reputação<br>para sua Empresa</h1>
+        <p>Descubra em segundos como o mercado realmente enxerga sua empresa.<br>
+           Análise completa com IA, gráficos, projeções e plano de ação estratégico.</p>
+
+        <a href="/login" class="btn">COMEÇAR ANÁLISE AGORA →</a>
+    </div>
+</body>
+</html>
